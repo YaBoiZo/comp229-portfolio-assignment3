@@ -81,6 +81,7 @@ h1, h2, p { margin-top: 0; }
 .hero-card__orbit span { position: absolute; top: 21px; left: 36px; width: 20px; height: 20px; border-radius: 50%; background: var(--sun); }
 .mission { display: grid; grid-template-columns: 160px 1fr auto; gap: 30px; align-items: start; padding: 64px 0 90px; border-top: 1px solid var(--line); }
 .mission blockquote { max-width: 740px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 3vw, 2.55rem); line-height: 1.25; }
+.mission__update { margin: 18px 0 0; color: var(--ink-soft); }
 .mission a { border-bottom: 2px solid var(--mint-dark); font-weight: 800; }
 
 .page-intro { max-width: 900px; padding: 105px 0 70px; }

@@ -24,3 +24,17 @@ jobs:
       - run: npm ci --prefix client
       - run: npm --prefix client run test:unit
       - run: npm run verify
+
+  deploy:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Trigger Render deployment
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          test -n "$RENDER_DEPLOY_HOOK"
+          curl --fail --silent --show-error --max-time 30 --output /dev/null "$RENDER_DEPLOY_HOOK"
+          echo "Render accepted the deployment request."

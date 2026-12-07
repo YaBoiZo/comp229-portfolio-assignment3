@@ -38,7 +38,7 @@ npm --prefix client run test:unit
 npm run verify
 ```
 
-The unit tests render the shared PageIntro component and check its heading, copy, and escaping. The verify command runs the Express/MongoDB integration tests, frontend lint, TypeScript checks, and the production build. GitHub Actions runs these checks on pull requests and pushes to main.
+The unit tests render the shared PageIntro component and check its heading, copy, and escaping. The verify command runs the Express/MongoDB integration tests, frontend lint, TypeScript checks, and the production build. GitHub Actions runs these checks on pull requests and pushes to main. A successful main-branch run triggers Render using the repository's encrypted `RENDER_DEPLOY_HOOK` secret.
 
 ### Cypress browser tests
 
