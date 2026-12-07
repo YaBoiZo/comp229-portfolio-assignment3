@@ -35,7 +35,10 @@ export default function Home() {
       <section className="mission" aria-labelledby="mission-title">
         <p className="eyebrow">My mission</p>
         <blockquote id="mission-title">“{portfolioOwner.mission}”</blockquote>
-        <p>My latest portfolio release focuses on faster page loads and tested visitor journeys.</p>
+        <p>
+          My latest portfolio release focuses on faster page loads and tested visitor journeys.
+          Explore my projects and education to see what I&apos;m building and learning.
+        </p>
         <a href="/contact">Start a conversation</a>
       </section>
     </main>
