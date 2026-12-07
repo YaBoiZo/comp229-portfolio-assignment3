@@ -37,7 +37,7 @@ export default function Home() {
         <blockquote id="mission-title">“{portfolioOwner.mission}”</blockquote>
         <p>
           My latest portfolio release focuses on faster page loads and tested visitor journeys.
-          Explore my projects and education to see what I&apos;m building and learning.
+          My recent projects include lead generation, content workflows, and a website chatbot.
         </p>
         <a href="/contact">Start a conversation</a>
       </section>
