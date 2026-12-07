@@ -9,7 +9,8 @@
     "dev": "next dev -p 3001",
     "build": "next build",
     "start": "next start -p 3001",
-    "lint": "eslint . --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern .next",
+    "test:unit": "tsc unit/page-intro.mts --jsx react-jsx --module NodeNext --skipLibCheck --strict --outDir out/unit-test && node --test out/unit-test/unit/page-intro.mjs"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -18,7 +19,7 @@
     "@mui/material": "^9.5.0",
     "@mui/material-nextjs": "^9.5.0",
     "lucide-react": "^1.31.0",
-    "next": "16.4.1",
+    "next": "^16.5.0",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },
@@ -27,7 +28,7 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.4",
-    "eslint-config-next": "16.3.4",
+    "eslint-config-next": "^16.5.0",
     "typescript": "5.9.3"
   },
   "type": "module",

@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { useAuth } from "./providers";
+import { useAuth } from "./auth-provider";
 export function AuthLinks() {
   const router = useRouter();
   const { user, loading, signOut } = useAuth();

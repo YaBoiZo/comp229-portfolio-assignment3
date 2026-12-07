@@ -11,7 +11,7 @@ import {
   ToggleButton,
   ToggleButtonGroup,
 } from "@mui/material";
-import { useAuth } from "./providers";
+import { useAuth } from "./auth-provider";
 import { api, PortfolioRecord } from "@/lib/api";
 type Resource = "projects" | "qualifications" | "contacts";
 const titles = {
