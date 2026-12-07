@@ -1,6 +1,4 @@
 "use client";
-import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
 import {
   createContext,
   useContext,
@@ -9,11 +7,6 @@ import {
   useCallback,
 } from "react";
 import { api, User } from "@/lib/api";
-const theme = createTheme({
-  palette: { primary: { main: "#137d6b" }, secondary: { main: "#071b24" } },
-  typography: { fontFamily: "Arial, Helvetica, sans-serif" },
-  shape: { borderRadius: 10 },
-});
 const AuthContext = createContext<{
   user: User | null;
   loading: boolean;
@@ -26,7 +19,7 @@ const AuthContext = createContext<{
   signOut: async () => {},
 });
 export const useAuth = () => useContext(AuthContext);
-export function Providers({ children }: { children: React.ReactNode }) {
+export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const refresh = useCallback(async () => {
@@ -59,12 +52,8 @@ export function Providers({ children }: { children: React.ReactNode }) {
     setUser(null);
   }
   return (
-    <AppRouterCacheProvider>
-      <ThemeProvider theme={theme}>
-        <AuthContext.Provider value={{ user, loading, refresh, signOut }}>
-          {children}
-        </AuthContext.Provider>
-      </ThemeProvider>
-    </AppRouterCacheProvider>
+    <AuthContext.Provider value={{ user, loading, refresh, signOut }}>
+      {children}
+    </AuthContext.Provider>
   );
 }

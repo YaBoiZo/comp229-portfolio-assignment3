@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
-import { Providers } from "@/components/providers";
+import { AuthProvider } from "@/components/auth-provider";
 
 export const metadata: Metadata = {
   title: {
@@ -25,9 +25,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Providers><SiteHeader />
-        <div className="page-shell">{children}</div>
-        <SiteFooter /></Providers>
+        <AuthProvider>
+          <SiteHeader />
+          <div className="page-shell">{children}</div>
+          <SiteFooter />
+        </AuthProvider>
       </body>
     </html>
   );

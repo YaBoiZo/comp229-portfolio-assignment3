@@ -14,3 +14,8 @@ docs/rendered/
 
 # Framework-generated development guidance
 client/AGENTS.md
+
+# Cypress run artifacts belong with the assignment evidence.
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/

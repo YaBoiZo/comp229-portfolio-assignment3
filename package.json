@@ -12,10 +12,12 @@
     "dev:client": "npm --prefix client run dev",
     "dev:server": "nodemon server.js",
     "start": "node server.js",
-    "test": "node --test --test-concurrency=1",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
     "verify": "npm test && npm --prefix client run lint && npm --prefix client run build",
     "seed": "node scripts/seed.mjs",
-    "start:production": "NODE_ENV=production node production.js"
+    "start:production": "NODE_ENV=production node production.js",
+    "test:site": "node scripts/run-local-portfolio.mjs",
+    "test:e2e": "cypress run --browser chrome --runner-ui"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
@@ -26,11 +28,12 @@
     "express": "^5.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.19.1",
+    "mongoose": "^8.24.12",
     "morgan": "^1.10.1"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
+    "cypress": "^16.5.0",
     "mongodb-memory-server": "^10.3.0",
     "nodemon": "^3.1.10",
     "supertest": "^7.1.4"

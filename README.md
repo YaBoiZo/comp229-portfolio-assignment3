@@ -1,8 +1,8 @@
-# COMP229 Assignment 3 — Full-stack portfolio
+# COMP229 Assignment 4 · Portfolio testing and deployment
 
 Zohaib Syed · 301536260
 
-Built from Assignment 2, preserving the existing Next.js portfolio design. React forms use Material UI. Express APIs and MongoDB store projects, qualifications, contacts, and accounts.
+A full-stack Next.js portfolio with public project, education, services, and contact pages. React forms use Material UI. Express APIs and MongoDB store projects, qualifications, contacts, and accounts.
 
 ## Run locally
 
@@ -34,10 +34,31 @@ Configure your own database connection and admin credentials in `.env` before se
 ## Verification
 
 ```sh
+npm --prefix client run test:unit
 npm run verify
 ```
 
-Runs 12 API integration tests against an isolated in-memory MongoDB, frontend ESLint, TypeScript validation, and a production build. Browser checks additionally covered admin signin, project create/edit and public persistence, member signup/view-only account, contact submission, education loading, and signout.
+The unit tests render the shared PageIntro component and check its heading, copy, and escaping. The verify command runs the Express/MongoDB integration tests, frontend lint, TypeScript checks, and the production build. GitHub Actions runs these checks on pull requests and pushes to main.
+
+### Cypress browser tests
+
+After the production build, start a local test site in one terminal. It seeds a disposable MongoDB instance and listens on port 4174.
+
+```sh
+npm run test:site
+```
+
+In another terminal, run Cypress with Chrome installed.
+
+```sh
+npm run test:e2e -- --expose localWrites=true,demo=true
+```
+
+Cypress checks that the project and education pages render records returned by the real API. With localWrites enabled, it also verifies required-field handling and saves a contact to the isolated database. Screenshots and the test video are saved under the Cypress directory. To check the deployed site without writing records, omit localWrites and pass its URL through the Cypress baseUrl configuration.
+
+### Homepage performance
+
+The global layout keeps the lightweight account provider. Material UI's theme and streaming style cache load through the interactive route layout, so the home, about, and services pages skip these libraries.
 
 ## API
 
@@ -63,12 +84,7 @@ npm run start:production
 
 Set `NODE_ENV=production`, `PORT`, an Atlas `MONGODB_URI`, `MONGODB_DB=PortfolioLab3`, a random `JWT_SECRET`, and `CLIENT_ORIGIN` equal to the exact HTTPS site origin. The Atlas database is already seeded. Admin credentials are only needed when running the seed script; they are not required as runtime environment variables. On Render, the service origin defaults to its provided `RENDER_EXTERNAL_URL`.
 
-A Dockerfile and Render blueprint (`render.yaml`) are included. The full-stack application is deployed at **https://zohaib-syed-comp229-lab3.onrender.com** on Render’s Free plan and uses MongoDB Atlas. Verified November 8, 2026: database reads, admin signin, secure cookies, contact create/read/update/delete, signup role enforcement, restricted member access, and signout token revocation. Temporary verification records were removed. The earlier Vercel frontend is separate from this LAB 3 deployment.
+A Dockerfile and Render blueprint (`render.yaml`) are included. The live full-stack application uses Render and MongoDB Atlas.
 
-## Submission
-
-The downloaded assignment brief requests a source ZIP, GitHub link, and Word document with screenshots. The live LMS submission page additionally requires the hosted site link and a video walkthrough link showing the application running locally and online.
-
-GitHub: https://github.com/YaBoiZo/comp229-portfolio-assignment3
-
-Live application: https://zohaib-syed-comp229-lab3.onrender.com
+- [Live portfolio](https://zohaib-syed-comp229-lab3.onrender.com/)
+- [Source repository](https://github.com/YaBoiZo/comp229-portfolio-assignment3)

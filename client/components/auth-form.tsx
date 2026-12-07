@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useAuth } from "./providers";
+import { useAuth } from "./auth-provider";
 import { FormEvent, useState } from "react";
 import { Alert, Button, TextField } from "@mui/material";
 import { api, User } from "@/lib/api";
