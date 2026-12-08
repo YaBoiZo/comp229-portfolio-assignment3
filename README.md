@@ -1,8 +1,18 @@
-# COMP229 Assignment 4 · Portfolio testing and deployment
+# Full-Stack Portfolio Platform
 
-Zohaib Syed · 301536260
+[![Live](https://img.shields.io/badge/live-Render-46E3B7)](https://zohaib-syed-comp229-lab3.onrender.com/) ![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js) ![Express](https://img.shields.io/badge/Express-grey?logo=express) ![MongoDB](https://img.shields.io/badge/MongoDB-47A248?logo=mongodb&logoColor=white) ![Cypress](https://img.shields.io/badge/tested%20with-Cypress-17202C?logo=cypress)
+
+**Live:** https://zohaib-syed-comp229-lab3.onrender.com/
 
 A full-stack Next.js portfolio with public project, education, services, and contact pages. React forms use Material UI. Express APIs and MongoDB store projects, qualifications, contacts, and accounts.
+
+## Highlights
+
+- JWT auth with HTTP-only cookies, token revocation on signout and role-based access (admin vs user) enforced server-side.
+- REST API on Express + MongoDB with integration tests, plus Cypress end-to-end tests against a disposable database.
+- CI on GitHub Actions (lint, type checks, tests, build) that deploys to Render on green main builds. Dockerfile included.
+
+Built for COMP229 (Web Application Development) at Centennial College.
 
 ## Run locally
 
