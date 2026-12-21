@@ -65,7 +65,7 @@ try {
   const owner = {
     firstname: "Zohaib",
     lastname: "Syed",
-    email: "zsyed26@my.centennialcollege.ca",
+    email: "zo@zoracle.ca",
   };
   if (!(await Project.exists({})))
     await Project.insertMany(
