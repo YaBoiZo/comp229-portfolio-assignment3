@@ -28,13 +28,13 @@
     "express": "^5.1.0",
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.24.12",
+    "mongoose": "^9.13.6",
     "morgan": "^1.10.1"
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
     "cypress": "^16.5.0",
-    "mongodb-memory-server": "^10.3.0",
+    "mongodb-memory-server": "^12.1.0",
     "nodemon": "^3.1.10",
     "supertest": "^7.1.4"
   },
